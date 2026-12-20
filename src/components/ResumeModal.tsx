@@ -65,7 +65,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
 VIMARSH SRIVASTAVA
 Software Engineer | Full Stack Developer | AI Enthusiast
 Lucknow, India | Email: ${PERSONAL_INFO.email} | Phone: ${PERSONAL_INFO.phone}
-GitHub: ${PERSONAL_INFO.github} | LinkedIn: ${PERSONAL_INFO.linkedin}
+GitHub: ${PERSONAL_INFO.github} | LinkedIn: ${PERSONAL_INFO.linkedin} | LeetCode: ${PERSONAL_INFO.leetcode}
 
 EDUCATION
 ${EDUCATION.degree}
@@ -93,7 +93,7 @@ PROJECTS
 
 ACHIEVEMENTS
 - Smart India Hackathon 2024: 3rd Place among 20+ teams (36-hr prototype delivery).
-- 250+ LeetCode & competitive programming problems solved.
+- NPTEL Programming in Java (IIT Kharagpur): 99%, Gold Medal, top 2% of candidates.
     `.trim();
 
     navigator.clipboard.writeText(resumeText);
@@ -244,6 +244,11 @@ ACHIEVEMENTS
                   <div className="font-medium text-white text-xs">{ach.title}</div>
                   <div className="text-indigo-300 font-mono text-xs">{ach.metric} · {ach.metricLabel}</div>
                   <p className="text-[11px] text-neutral-400 mt-1">{ach.description}</p>
+                                    {ach.highlights && ach.highlights.length > 0 && (
+                    <p className="text-[11px] text-amber-300 font-mono mt-1">
+                      {ach.highlights.join(' · ')}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

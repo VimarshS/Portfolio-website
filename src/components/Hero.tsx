@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { ProfileImage } from './ProfileImage';
 import { CountUp } from './CountUp';
-import { ArrowRight, FileDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, FileDown, Mail } from 'lucide-react';
+import { SocialLinks } from './SocialLinks';
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -121,28 +122,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <span>Contact Me</span>
               </a>
 
-              {/* Social Icons */}
+                            {/* Social Icons */}
               <div className="flex items-center gap-2 sm:ml-2 sm:pl-3 sm:border-l sm:border-neutral-800">
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg text-neutral-400 hover:text-white bg-neutral-900/60 border border-neutral-800 hover:bg-neutral-800 transition-colors"
-                  title="GitHub Profile"
-                  aria-label="GitHub Profile"
-                >
-                  <Github className="w-4 h-4" />
-                </a>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 rounded-lg text-neutral-400 hover:text-white bg-neutral-900/60 border border-neutral-800 hover:bg-neutral-800 transition-colors"
-                  title="LinkedIn Profile"
-                  aria-label="LinkedIn Profile"
-                >
-                  <Linkedin className="w-4 h-4" />
-                </a>
+                <SocialLinks variant="icons" ids={['github', 'linkedin', 'leetcode']} />
               </div>
             </div>
           </div>

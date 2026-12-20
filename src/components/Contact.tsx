@@ -3,9 +3,7 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 import { 
   Mail, 
   Phone, 
-  MapPin, 
-  Github, 
-  Linkedin, 
+  MapPin,
   Send, 
   Check, 
   Copy, 
@@ -14,6 +12,7 @@ import {
   Clock,
   ArrowRight
 } from 'lucide-react';
+import { SocialLinks } from './SocialLinks';
 
 export interface ContactFormData {
   name: string;
@@ -210,26 +209,9 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Social Profiles */}
-          <div className="pt-2 flex items-center gap-3">
-            <a
-              href={PERSONAL_INFO.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 p-3 rounded-xl bg-neutral-900/40 border border-neutral-800/80 hover:border-neutral-700 flex items-center justify-center gap-2 text-xs font-medium text-neutral-300 hover:text-white transition-colors"
-            >
-              <Github className="w-4 h-4" />
-              <span>GitHub</span>
-            </a>
-            <a
-              href={PERSONAL_INFO.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 p-3 rounded-xl bg-neutral-900/40 border border-neutral-800/80 hover:border-neutral-700 flex items-center justify-center gap-2 text-xs font-medium text-neutral-300 hover:text-white transition-colors"
-            >
-              <Linkedin className="w-4 h-4" />
-              <span>LinkedIn</span>
-            </a>
+                    {/* Social Profiles */}
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <SocialLinks variant="buttons" ids={['github', 'linkedin', 'leetcode']} />
           </div>
 
           <div className="flex items-center gap-2 text-xs text-neutral-500 font-mono pt-1">

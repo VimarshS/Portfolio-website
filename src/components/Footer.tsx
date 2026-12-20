@@ -1,6 +1,7 @@
 import React from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import { SocialLinks } from './SocialLinks';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -21,23 +22,8 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Center: Clean links */}
-        <div className="flex items-center gap-6 text-xs font-medium text-neutral-400">
-          <a
-            href={PERSONAL_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
-          >
-            GitHub
-          </a>
-          <a
-            href={PERSONAL_INFO.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition-colors"
-          >
-            LinkedIn
-          </a>
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-medium text-neutral-400">
+          <SocialLinks variant="links" />
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
             className="hover:text-white transition-colors"

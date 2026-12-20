@@ -46,8 +46,11 @@ export interface AchievementItem {
   metricLabel: string;
   subtitle: string;
   description: string;
-  year: string;
+  year?: string;
   badge: string;
+  icon?: 'trophy' | 'medal';
+  highlights?: string[];
+  certificateUrl?: string;
 }
 
 export interface EducationItem {
@@ -68,7 +71,9 @@ export const PERSONAL_INFO = {
   email: "vimarshadarsh@gmail.com",
   phone: "+91 9118694244",
   github: "https://github.com/VimarshS",
-  linkedin: "https://www.linkedin.com/in/vimarsh-srivastava-a393b42a1",
+  linkedin: "https://www.linkedin.com/in/vimarsh-srivastava-a393b42a1/",
+  leetcode: "https://leetcode.com/u/y8M9NjT7lH/",
+  portfolioRepo: "https://github.com/VimarshS/Portfolio-website",
   portfolio: "https://vimarsh-portfolio.vercel.app/",
   resumePath: "/resume.pdf",
   status: "Available for Software Engineering Internships & Entry-Level Roles",
@@ -260,15 +265,19 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     year: "2024",
     badge: "Hackathon Finalist"
   },
-  {
-    id: "leetcode-dsa",
-    title: "Algorithmic Problem Solving",
-    metric: "250+",
-    metricLabel: "Problems Solved",
-    subtitle: "LeetCode & Competitive Platforms",
-    description: "Regular practice on arrays, strings, trees, graphs, two pointers and dynamic programming.",
-    year: "2024 – Present",
-    badge: "Problem Solving"
+    {
+    id: "nptel-java",
+    title: "NPTEL: Programming in Java",
+    metric: "99%",
+    metricLabel: "Final Score",
+    subtitle: "IIT Kharagpur · Prof. Debasis Samanta",
+    description: "Completed the NPTEL online certification course in Programming in Java.",
+    badge: "Gold Badge",
+    icon: "medal",
+    highlights: ["Gold Medal (Gold Badge)", "Top 2% of candidates"],
+    // When you have your certificate link, remove the two slashes below and paste it.
+    // The card then shows a "View certificate" link.
+    // certificateUrl: "https://..."
   }
 ];
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ACHIEVEMENTS, EDUCATION } from '../data/portfolioData';
-import { Trophy, Award, GraduationCap, BookOpen, Clock, Calendar, CheckCircle2 } from 'lucide-react';
+import { Trophy, Medal, GraduationCap, BookOpen, CheckCircle2, ExternalLink } from 'lucide-react';
 
 export const AchievementsAndEducation: React.FC = () => {
   return (
@@ -13,46 +13,80 @@ export const AchievementsAndEducation: React.FC = () => {
               Key Achievements
             </h2>
             <p className="text-sm text-neutral-400 mt-2">
-              Hackathon and problem-solving results.
+              Hackathon and certification results.
             </p>
           </div>
 
           <div className="space-y-4">
-            {ACHIEVEMENTS.map((ach) => (
-              <div
-                key={ach.id}
-                className="spotlight p-6 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-neutral-700/80 transition-all space-y-3"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">
-                      <Trophy className="w-5 h-5" />
+            {ACHIEVEMENTS.map((ach) => {
+              const isMedal = ach.icon === 'medal';
+              const Icon = isMedal ? Medal : Trophy;
+
+              return (
+                <div
+                  key={ach.id}
+                  className={`spotlight p-6 rounded-2xl bg-neutral-900/40 border transition-all space-y-3 ${
+                    isMedal
+                      ? 'border-amber-500/25 hover:border-amber-500/50 bg-linear-to-br from-amber-500/5 to-transparent'
+                      : 'border-neutral-800/80 hover:border-neutral-700/80'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="text-base sm:text-lg font-bold font-display text-white">
+                          {ach.title}
+                        </h3>
+                        <div className="text-xs text-neutral-400 font-mono">
+                          {ach.subtitle}
+                          {ach.year ? ` · ${ach.year}` : ''}
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-base sm:text-lg font-bold font-display text-white">
-                        {ach.title}
-                      </h3>
-                      <div className="text-xs text-neutral-400 font-mono">
-                        {ach.subtitle} · {ach.year}
+
+                    <div className="text-right shrink-0">
+                      <div className="text-xl sm:text-2xl font-bold font-mono text-amber-400 tabular-nums">
+                        {ach.metric}
+                      </div>
+                      <div className="text-[11px] text-neutral-500 font-mono">
+                        {ach.metricLabel}
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-right">
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-amber-400 tabular-nums">
-                      {ach.metric}
-                    </div>
-                    <div className="text-[11px] text-neutral-500 font-mono">
-                      {ach.metricLabel}
-                    </div>
-                  </div>
-                </div>
+                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans">
+                    {ach.description}
+                  </p>
 
-                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed font-sans">
-                  {ach.description}
-                </p>
-              </div>
-            ))}
+                  {ach.highlights && ach.highlights.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-mono text-amber-300">
+                      {ach.highlights.map((highlight) => (
+                        <span key={highlight} className="inline-flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
+                          {highlight}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {ach.certificateUrl && (
+                    <a
+                      href={ach.certificateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View certificate: ${ach.title} (opens in a new tab)`}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-300 hover:text-indigo-200 transition-colors"
+                    >
+                      <span>View certificate</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -62,7 +96,6 @@ export const AchievementsAndEducation: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl font-bold font-display text-white tracking-tight">
               Education
             </h2>
- 
           </div>
 
           <div className="spotlight p-6 rounded-2xl bg-neutral-900/40 border border-neutral-800/80 hover:border-neutral-700/80 transition-all space-y-5">
@@ -90,7 +123,7 @@ export const AchievementsAndEducation: React.FC = () => {
                 <BookOpen className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Relevant Academic Coursework:</span>
               </div>
-              
+
               {/* Clean unboxed coursework list with separators */}
               <div className="flex flex-wrap gap-x-2 gap-y-1.5 text-xs text-neutral-300 font-mono">
                 {EDUCATION.coursework.map((course, idx) => (
